@@ -49,6 +49,25 @@ export default function GamePage() {
                         <dd>Single-player</dd>
                     </dl>
                 </Card>
+                <Card>
+                    <h2 className="text-xl font-semibold">Tags</h2>
+                    <ul className="flex flex-wrap gap-2">
+                        <li className="bg-surface-2 border border-border rounded-full px-3 py-1 text-sm">Survival Horror <span className="text-text-muted">100%</span></li>
+                        <li className="bg-surface-2 border border-border rounded-full px-3 py-1 text-sm">Psychological Horror <span className="text-text-muted">91%</span></li>
+                        <li className="bg-surface-2 border border-border rounded-full px-3 py-1 text-sm">Female Protagonist <span className="text-text-muted">90%</span></li>
+                        <li className="bg-surface-2 border border-border rounded-full px-3 py-1 text-sm">Sci-fi <span className="text-text-muted">82%</span></li>
+                        <li className="bg-surface-2 border border-border rounded-full px-3 py-1 text-sm">Atmospheric <span className="text-text-muted">79%</span></li>
+                    </ul>
+                </Card>
+                <Card>
+                    <h2 className="text-xl font-semibold">Criteria</h2>
+                    <ul>
+                        <li className="flex justify-between py-2 border-b border-border">Gameplay <span className="font-semibold">7.8</span></li>
+                        <li className="flex justify-between py-2 border-b border-border">Presentation <span className="font-semibold">9.2</span></li>
+                        <li className="flex justify-between py-2 border-b border-border">Story <span className="font-semibold">9.0</span></li>
+                        <li className="flex justify-between py-2 border-b border-border">Atmosphere <span className="font-semibold">9.6</span></li>
+                    </ul>
+                </Card>
             </div>
         </main>
     );
