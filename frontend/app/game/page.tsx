@@ -1,5 +1,5 @@
 import Button from "@/components/Button";
-import Card from "@/components/Card";
+import Panel from "@/components/Panel";
 
 export default function GamePage() {
     return (
@@ -19,23 +19,16 @@ export default function GamePage() {
                 </div>
             </section>
             <div className="grid grid-cols-2 gap-6 mt-8">
-                <Card className="col-span-2">
-                    <h2 className="text-xl font-semibold">
-                        About
-                    </h2>
+                <Panel title="About" className="col-span-2">
                     <p>
                         Signalis is a classic survival horror game developed by rose-engine, set in a dystopian,
-                        retro-futuristic
-                        world heavily inspired by Cold War aesthetics, cosmic horror, and anime. Players control Elster, a
+                        retro-futuristic world heavily inspired by Cold War aesthetics, cosmic horror, and anime. Players control Elster, a
                         technician Replika searching a desolate subterranean facility for her lost human partner and her own
                         fragmented memories, blending nostalgic PS1-era visuals, scarce resource management, and intricate
                         puzzles with a haunting, surrealist story.
                     </p>
-                </Card>
-                <Card>
-                    <h2 className="text-xl font-semibold">
-                        Information
-                    </h2>
+                </Panel>
+                <Panel title="Information">
                     <dl className="grid grid-cols-[140px_1fr] gap-x-4 gap-y-2">
                         <dt className="text-text-muted">Release date</dt>
                         <dd>October 27, 2022</dd>
@@ -48,9 +41,8 @@ export default function GamePage() {
                         <dt className="text-text-muted">Game modes</dt>
                         <dd>Single-player</dd>
                     </dl>
-                </Card>
-                <Card>
-                    <h2 className="text-xl font-semibold">Tags</h2>
+                </Panel>
+                <Panel title="Tags">
                     <ul className="flex flex-wrap gap-2">
                         <li className="bg-surface-2 border border-border rounded-full px-3 py-1 text-sm">Survival Horror <span className="text-text-muted">100%</span></li>
                         <li className="bg-surface-2 border border-border rounded-full px-3 py-1 text-sm">Psychological Horror <span className="text-text-muted">91%</span></li>
@@ -58,16 +50,15 @@ export default function GamePage() {
                         <li className="bg-surface-2 border border-border rounded-full px-3 py-1 text-sm">Sci-fi <span className="text-text-muted">82%</span></li>
                         <li className="bg-surface-2 border border-border rounded-full px-3 py-1 text-sm">Atmospheric <span className="text-text-muted">79%</span></li>
                     </ul>
-                </Card>
-                <Card>
-                    <h2 className="text-xl font-semibold">Criteria</h2>
+                </Panel>
+                <Panel title="Criteria">
                     <ul>
                         <li className="flex justify-between py-2 border-b border-border">Gameplay <span className="font-semibold">7.8</span></li>
                         <li className="flex justify-between py-2 border-b border-border">Presentation <span className="font-semibold">9.2</span></li>
                         <li className="flex justify-between py-2 border-b border-border">Story <span className="font-semibold">9.0</span></li>
                         <li className="flex justify-between py-2 border-b border-border">Atmosphere <span className="font-semibold">9.6</span></li>
                     </ul>
-                </Card>
+                </Panel>
             </div>
         </main>
     );
