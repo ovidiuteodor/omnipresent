@@ -1,5 +1,8 @@
+"use client";
 import Button from "@/components/Button";
 import Panel from "@/components/Panel";
+import Tabs from "@/components/Tabs";
+import { useState } from "react";
 
 const tags = [
     { name: "Survival Horror", percent: 100 },
@@ -17,6 +20,7 @@ const criteria = [
 ];
 
 export default function GamePage() {
+    const [selectedTab, setSelectedTab] = useState("overview");
     return (
         <main className="max-w-5xl mx-auto p-6">
             <section className="flex gap-8">
@@ -33,6 +37,8 @@ export default function GamePage() {
                     </div>
                 </div>
             </section>
+            <Tabs selectedTab={selectedTab} onTabChange={setSelectedTab}/>
+            <p>Selected: {selectedTab}</p>
             <div className="grid grid-cols-2 gap-6 mt-8">
                 <Panel title="About" className="col-span-2">
                     <p>
