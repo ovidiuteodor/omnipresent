@@ -1,6 +1,21 @@
 import Button from "@/components/Button";
 import Panel from "@/components/Panel";
 
+const tags = [
+    { name: "Survival Horror", percent: 100 },
+    { name: "Psychological Horror", percent: 91 },
+    { name: "Female Protagonist", percent: 90 },
+    { name: "Sci-fi", percent: 82 },
+    { name: "Atmospheric", percent: 79 }
+];
+
+const criteria = [
+    { name: "Gameplay", score: 7.8 },
+    { name: "Presentation", score: 9.2 },
+    { name: "Story", score: 9.0 },
+    { name: "Atmosphere", score: 9.6 }
+];
+
 export default function GamePage() {
     return (
         <main className="max-w-5xl mx-auto p-6">
@@ -44,19 +59,12 @@ export default function GamePage() {
                 </Panel>
                 <Panel title="Tags">
                     <ul className="flex flex-wrap gap-2">
-                        <li className="bg-surface-2 border border-border rounded-full px-3 py-1 text-sm">Survival Horror <span className="text-text-muted">100%</span></li>
-                        <li className="bg-surface-2 border border-border rounded-full px-3 py-1 text-sm">Psychological Horror <span className="text-text-muted">91%</span></li>
-                        <li className="bg-surface-2 border border-border rounded-full px-3 py-1 text-sm">Female Protagonist <span className="text-text-muted">90%</span></li>
-                        <li className="bg-surface-2 border border-border rounded-full px-3 py-1 text-sm">Sci-fi <span className="text-text-muted">82%</span></li>
-                        <li className="bg-surface-2 border border-border rounded-full px-3 py-1 text-sm">Atmospheric <span className="text-text-muted">79%</span></li>
+                        {tags.map((tag) => <li key={tag.name} className="bg-surface-2 border border-border rounded-full px-3 py-1 text-sm">{tag.name}<span className="text-text-muted"> {tag.percent}%</span></li>)}
                     </ul>
                 </Panel>
                 <Panel title="Criteria">
                     <ul>
-                        <li className="flex justify-between py-2 border-b border-border">Gameplay <span className="font-semibold">7.8</span></li>
-                        <li className="flex justify-between py-2 border-b border-border">Presentation <span className="font-semibold">9.2</span></li>
-                        <li className="flex justify-between py-2 border-b border-border">Story <span className="font-semibold">9.0</span></li>
-                        <li className="flex justify-between py-2 border-b border-border">Atmosphere <span className="font-semibold">9.6</span></li>
+                        {criteria.map((criterion) => <li key={criterion.name} className="flex justify-between py-2 border-b border-border">{criterion.name}<span className="font-semibold"> {criterion.score.toFixed(1)}</span></li>)}
                     </ul>
                 </Panel>
             </div>
