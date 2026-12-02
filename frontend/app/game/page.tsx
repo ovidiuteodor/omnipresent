@@ -22,7 +22,7 @@ const criteria = [
 export default function GamePage() {
     const [selectedTab, setSelectedTab] = useState("overview");
     return (
-        <main className="max-w-5xl mx-auto p-6">
+        <main className="max-w-5xl mx-auto p-6 w-full">
             <section className="flex gap-8">
                 <div className="w-44 aspect-3/4 shrink-0 bg-surface-2 border border-border rounded-card"></div>
                 <div className="flex flex-col gap-3">
@@ -37,43 +37,64 @@ export default function GamePage() {
                     </div>
                 </div>
             </section>
-            <Tabs selectedTab={selectedTab} onTabChange={setSelectedTab}/>
-            <p>Selected: {selectedTab}</p>
-            <div className="grid grid-cols-2 gap-6 mt-8">
-                <Panel title="About" className="col-span-2">
-                    <p>
-                        Signalis is a classic survival horror game developed by rose-engine, set in a dystopian,
-                        retro-futuristic world heavily inspired by Cold War aesthetics, cosmic horror, and anime. Players control Elster, a
-                        technician Replika searching a desolate subterranean facility for her lost human partner and her own
-                        fragmented memories, blending nostalgic PS1-era visuals, scarce resource management, and intricate
-                        puzzles with a haunting, surrealist story.
-                    </p>
+            <Tabs selectedTab={selectedTab} onTabChange={setSelectedTab} />
+            {selectedTab === "overview" && (
+                <div className="grid grid-cols-2 gap-6 mt-8">
+                    <Panel title="About" className="col-span-2">
+                        <p>
+                            Signalis is a classic survival horror game developed by rose-engine, set in a dystopian,
+                            retro-futuristic world heavily inspired by Cold War aesthetics, cosmic horror, and anime. Players control Elster, a
+                            technician Replika searching a desolate subterranean facility for her lost human partner and her own
+                            fragmented memories, blending nostalgic PS1-era visuals, scarce resource management, and intricate
+                            puzzles with a haunting, surrealist story.
+                        </p>
+                    </Panel>
+                    <Panel title="Information">
+                        <dl className="grid grid-cols-[140px_1fr] gap-x-4 gap-y-2">
+                            <dt className="text-text-muted">Release date</dt>
+                            <dd>October 27, 2022</dd>
+                            <dt className="text-text-muted">Developer</dt>
+                            <dd>rose-engine</dd>
+                            <dt className="text-text-muted">Publisher</dt>
+                            <dd>Humble Games</dd>
+                            <dt className="text-text-muted">Genres</dt>
+                            <dd>Survival horror, action-adventure, psychological horror</dd>
+                            <dt className="text-text-muted">Game modes</dt>
+                            <dd>Single-player</dd>
+                        </dl>
+                    </Panel>
+                    <Panel title="Tags">
+                        <ul className="flex flex-wrap gap-2">
+                            {tags.map((tag) => <li key={tag.name} className="bg-surface-2 border border-border rounded-full px-3 py-1 text-sm">{tag.name}<span className="text-text-muted"> {tag.percent}%</span></li>)}
+                        </ul>
+                    </Panel>
+                    <Panel title="Criteria">
+                        <ul>
+                            {criteria.map((criterion) => <li key={criterion.name} className="flex justify-between py-2 border-b border-border">{criterion.name}<span className="font-semibold"> {criterion.score.toFixed(1)}</span></li>)}
+                        </ul>
+                    </Panel>
+                </div>
+            )}
+            {selectedTab === "reviews" && (
+                <Panel title="Reviews" className="mt-8">
+                    <p>Coming soon</p>
                 </Panel>
-                <Panel title="Information">
-                    <dl className="grid grid-cols-[140px_1fr] gap-x-4 gap-y-2">
-                        <dt className="text-text-muted">Release date</dt>
-                        <dd>October 27, 2022</dd>
-                        <dt className="text-text-muted">Developer</dt>
-                        <dd>rose-engine</dd>
-                        <dt className="text-text-muted">Publisher</dt>
-                        <dd>Humble Games</dd>
-                        <dt className="text-text-muted">Genres</dt>
-                        <dd>Survival horror, action-adventure, psychological horror</dd>
-                        <dt className="text-text-muted">Game modes</dt>
-                        <dd>Single-player</dd>
-                    </dl>
+            )}
+            {selectedTab === "community" && (
+                <Panel title="Community Hub" className="mt-8">
+                    <p>Coming soon</p>
                 </Panel>
-                <Panel title="Tags">
-                    <ul className="flex flex-wrap gap-2">
-                        {tags.map((tag) => <li key={tag.name} className="bg-surface-2 border border-border rounded-full px-3 py-1 text-sm">{tag.name}<span className="text-text-muted"> {tag.percent}%</span></li>)}
-                    </ul>
+            )}
+            {selectedTab === "discussions" && (
+                <Panel title="Discussions" className="mt-8">
+                    <p>Coming soon</p>
                 </Panel>
-                <Panel title="Criteria">
-                    <ul>
-                        {criteria.map((criterion) => <li key={criterion.name} className="flex justify-between py-2 border-b border-border">{criterion.name}<span className="font-semibold"> {criterion.score.toFixed(1)}</span></li>)}
-                    </ul>
+            )}
+            {selectedTab === "stats" && (
+                <Panel title="Stats" className="mt-8">
+                    <p>Coming soon</p>
                 </Panel>
-            </div>
+            )}
         </main>
     );
 }

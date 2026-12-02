@@ -12,7 +12,9 @@ export default function Tabs({ selectedTab, onTabChange }: TabsProps) {
         <div className="flex gap-6 border-b border-border">
             <button type="button" className={selectedTab === "overview" ? selectedTabClasses : tabClasses} onClick={() => onTabChange("overview")}>Overview</button>
             <button type="button" className={selectedTab === "reviews" ? selectedTabClasses : tabClasses} onClick={() => onTabChange("reviews")}>Reviews</button>
+            <button type="button" className={selectedTab === "community" ? selectedTabClasses : tabClasses} onClick={() => onTabChange("community")}>Community Hub</button>
+            <button type="button" className={selectedTab === "discussions" ? selectedTabClasses : tabClasses} onClick={() => onTabChange("discussions")}>Discussions</button>
             <button type="button" className={selectedTab === "stats" ? selectedTabClasses : tabClasses} onClick={() => onTabChange("stats")}>Stats</button>
         </div>
     );
-}
+}   
