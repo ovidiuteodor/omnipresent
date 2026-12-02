@@ -22,9 +22,9 @@ const criteria = [
 export default function GamePage() {
     const [selectedTab, setSelectedTab] = useState("overview");
     return (
-        <main className="max-w-5xl mx-auto p-6 w-full">
-            <section className="flex gap-8">
-                <div className="w-44 aspect-3/4 shrink-0 bg-surface-2 border border-border rounded-card"></div>
+        <main className="max-w-5xl mx-auto p-4 md:p-6 w-full">
+            <section className="flex flex-col gap-6 md:flex-row md:gap-8">
+                <div className="w-32 md:w-44 aspect-3/4 shrink-0 bg-surface-2 border border-border rounded-card"></div>
                 <div className="flex flex-col gap-3">
                     <h1 className="text-3xl font-bold">Signalis</h1>
                     <p className="text-text-muted">2022 · rose-engine · PC, PlayStation, Xbox, Switch</p>
@@ -39,8 +39,8 @@ export default function GamePage() {
             </section>
             <Tabs selectedTab={selectedTab} onTabChange={setSelectedTab} />
             {selectedTab === "overview" && (
-                <div className="grid grid-cols-2 gap-6 mt-8">
-                    <Panel title="About" className="col-span-2">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
+                    <Panel title="About" className="md:col-span-2">
                         <p>
                             Signalis is a classic survival horror game developed by rose-engine, set in a dystopian,
                             retro-futuristic world heavily inspired by Cold War aesthetics, cosmic horror, and anime. Players control Elster, a
@@ -50,7 +50,7 @@ export default function GamePage() {
                         </p>
                     </Panel>
                     <Panel title="Information">
-                        <dl className="grid grid-cols-[140px_1fr] gap-x-4 gap-y-2">
+                        <dl className="grid grid-cols-[112px_1fr] md:grid-cols-[140px_1fr] gap-x-4 gap-y-2">
                             <dt className="text-text-muted">Release date</dt>
                             <dd>October 27, 2022</dd>
                             <dt className="text-text-muted">Developer</dt>
